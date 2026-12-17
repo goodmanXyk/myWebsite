@@ -8,21 +8,20 @@ export default function Home() {
       <main className="shell">
         <section className="hero" aria-labelledby="intro">
           <div>
-            <h1 id="intro">Jason 的<br />个人作品集</h1>
+            <h1 id="intro">Jason 的个人作品集</h1>
             <p>这里记录我做过的项目、动手实验，以及值得留下的开发过程。</p>
             <a className="pill pill-primary" href="#work">浏览作品 <span aria-hidden="true">↓</span></a>
           </div>
-          <div className="hero-feature">
+          <aside className="hero-feature" aria-labelledby="featured-title">
             <p className="eyebrow">当前专题</p>
-            <h2>机器人抓取</h2>
+            <h2 id="featured-title">机器人抓取</h2>
             <p>从目标检测、语音交互到实体抓取，看看机器人如何接收信息并完成操作。</p>
             <a href="/robotics">查看专题 <span aria-hidden="true">↗</span></a>
-          </div>
+          </aside>
         </section>
         <section className="work-section" id="work" aria-labelledby="work-title">
           <div className="section-heading">
             <h2 id="work-title">近期作品</h2>
-            <a href="/robotics">机器人抓取专题 <span aria-hidden="true">↗</span></a>
           </div>
           <div className="projects">
             {projects.map((project) => (
