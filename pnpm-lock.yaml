@@ -8,9 +8,6 @@ importers:
 
   .:
     dependencies:
-      geist:
-        specifier: ^1.10.0
-        version: 1.10.0(next@14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       next:
         specifier: ^14.2.35
         version: 14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -127,14 +124,6 @@ packages:
 
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
-
-  geist@1.10.0:
-    resolution: {integrity: sha512-se//HRh8eqvCv5jtWppNgmtAegg9tDHEfLJJcd7uJTDD0PLNwD3HcLQISGXzksmKGEEqSOK2mAxU3foHLI1fjQ==}
-    peerDependencies:
-      next: '>=13.2.0'
-    peerDependenciesMeta:
-      next:
-        optional: true
 
   graceful-fs@4.2.11:
     resolution: {integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==}
@@ -282,10 +271,6 @@ snapshots:
   client-only@0.0.1: {}
 
   csstype@3.2.3: {}
-
-  geist@1.10.0(next@14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1)):
-    optionalDependencies:
-      next: 14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
   graceful-fs@4.2.11: {}
 

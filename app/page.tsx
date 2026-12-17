@@ -6,26 +6,39 @@ export default function Home() {
     <>
       <SiteNavbar />
       <main className="shell">
-        <section className="hero">
-          <h1>机器人抓取作品集</h1>
-          <p>无序抓取、语音抓取和 YOLOX 抓取，展示机器人如何识别目标并完成抓取。</p>
-          <div className="hero-actions">
-            <a className="pill pill-primary" href="#projects">浏览作品</a>
+        <section className="hero" aria-labelledby="intro">
+          <div>
+            <h1 id="intro">Jason 的<br />个人作品集</h1>
+            <p>这里记录我做过的项目、动手实验，以及值得留下的开发过程。</p>
+            <a className="pill pill-primary" href="#work">浏览作品 <span aria-hidden="true">↓</span></a>
+          </div>
+          <div className="hero-feature">
+            <p className="eyebrow">当前专题</p>
+            <h2>机器人抓取</h2>
+            <p>从目标检测、语音交互到实体抓取，看看机器人如何接收信息并完成操作。</p>
+            <a href="/robotics">查看专题 <span aria-hidden="true">↗</span></a>
           </div>
         </section>
-        <section className="projects" id="projects" aria-label="抓取项目">
-          {projects.map((project) => (
-            <article className="project" key={project.id} id={project.id}>
-              <h2>{project.name}</h2>
-              <p>{project.description}</p>
-              {project.videos.length ? project.videos.map((video) => (
-                <figure key={video.src}>
-                  <video controls playsInline preload="metadata" src={video.src} aria-label={video.title} />
-                  <figcaption>{video.title}</figcaption>
-                </figure>
-              )) : <div className="video-pending">演示视频待上传</div>}
-            </article>
-          ))}
+        <section className="work-section" id="work" aria-labelledby="work-title">
+          <div className="section-heading">
+            <h2 id="work-title">近期作品</h2>
+            <a href="/robotics">机器人抓取专题 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="projects">
+            {projects.map((project) => (
+              <a className="project project-link" key={project.id} href={`/robotics#${project.id}`}>
+                <span className="project-heading"><span>{project.name}</span><span aria-hidden="true">↗</span></span>
+                <p>{project.description}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+        <section className="about" id="about" aria-labelledby="about-title">
+          <h2 id="about-title">关于我</h2>
+          <div>
+            <p>我是 Jason。我用这个网站整理自己的项目，记录它们想解决的问题、实现过程和实际效果。</p>
+            <a href="https://github.com/goodmanXyk">在 GitHub 上找到我 <span aria-hidden="true">↗</span></a>
+          </div>
         </section>
       </main>
     </>
