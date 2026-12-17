@@ -1,43 +1,33 @@
-"use client";
-
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { useAuth } from "@/lib/auth";
 import { SiteNavbar } from "@/components/SiteNavbar";
-import { Button } from "@/components/ui/Button";
+import { projects } from "@/lib/projects";
 
 export default function Home() {
-  const { user, loading } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!loading) {
-      router.replace(user ? "/console" : "/login");
-    }
-  }, [loading, user, router]);
-
   return (
-    <div className="app-bg min-h-screen">
+    <>
       <SiteNavbar />
-      <main className="mx-auto max-w-6xl px-4 py-24 text-center">
-        <p className="text-sm font-medium tracking-wide text-brand">
-          AI WORKFLOW PLATFORM
-        </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-          Build, run and scale your AI workflows
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl text-muted">
-          一个面向 AI 工作流的控制台。注册账号，即可开始编排、运行并监控你的智能体流程。
-        </p>
-        <div className="mt-8 flex items-center justify-center gap-3">
-          <Button onClick={() => router.push(user ? "/console" : "/register")}>
-            {user ? "进入控制台" : "免费开始"}
-          </Button>
-          <Button variant="secondary" onClick={() => router.push("/login")}>
-            Log in
-          </Button>
-        </div>
+      <main className="shell">
+        <section className="hero">
+          <h1>机器人抓取作品集</h1>
+          <p>无序抓取、语音抓取和 YOLOX 抓取，展示机器人如何识别目标并完成抓取。</p>
+          <div className="hero-actions">
+            <a className="pill pill-primary" href="#projects">浏览作品</a>
+          </div>
+        </section>
+        <section className="projects" id="projects" aria-label="抓取项目">
+          {projects.map((project) => (
+            <article className="project" key={project.id} id={project.id}>
+              <h2>{project.name}</h2>
+              <p>{project.description}</p>
+              {project.videos.length ? project.videos.map((video) => (
+                <figure key={video.src}>
+                  <video controls playsInline preload="metadata" src={video.src} aria-label={video.title} />
+                  <figcaption>{video.title}</figcaption>
+                </figure>
+              )) : <div className="video-pending">演示视频待上传</div>}
+            </article>
+          ))}
+        </section>
       </main>
-    </div>
+    </>
   );
 }
